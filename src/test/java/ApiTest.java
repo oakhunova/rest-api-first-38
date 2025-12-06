@@ -15,10 +15,9 @@ public class ApiTest {
 
     @Test
     void checkTotalUsers() {
-        given()
+                given()
                 .when()
                 .get("/users?page=2")
-
                 .then()
                 .log().status()
                 .log().body()
@@ -28,14 +27,12 @@ public class ApiTest {
     @Test
     void createUser201()  {
         String createData = "{\"name\": \"tony\", \"job\": \"skater\"}";
-        given()
+                given()
                 .body(createData)
                 .contentType(JSON)
                 .log().uri()
-
                 .when()
                 .post("/users")
-
                 .then()
                 .log().status()
                 .log().body()
@@ -47,14 +44,12 @@ public class ApiTest {
     @Test
     void updateUser200()  {
         String updateData = "{\"name\": \"test\", \"job\": \"qa\"}";
-        given()
+                given()
                 .body(updateData)
                 .contentType(JSON)
                 .log().uri()
-
                 .when()
                 .put("/users/2")
-
                 .then()
                 .log().status()
                 .log().body()
@@ -65,10 +60,9 @@ public class ApiTest {
 
     @Test
     void deleteUser204() {
-        given()
+                given()
                 .when()
                 .delete("/users/2")
-
                 .then()
                 .log().status()
                 .statusCode(204);
@@ -77,13 +71,11 @@ public class ApiTest {
     @Test
     void unsuccessfulRegister400 () {
         String registerData = "{\"email\": \"test@test.com\"}";
-        given()
+                given()
                 .body(registerData)
                 .contentType(JSON)
-
                 .when()
                 .post("/register")
-
                 .then()
                 .log().status()
                 .log().body()

@@ -5,6 +5,6 @@ public class TestBase {
     public void setupEnvironment() {
         RestAssured.baseURI = "https://reqres.in";
         RestAssured.basePath="/api";
-        RestAssured.requestSpecification = given().header("x-api-key", "reqres-free-v1");
+        RestAssured.requestSpecification = given().header("x-api-key", "reqres_5dc6050206484003aa6a6c6df4eee54a");
     }
 }
